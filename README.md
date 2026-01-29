@@ -1,136 +1,150 @@
-\# 🚀 Architecture \& Analyse de Flux en Temps Réel : Apache Spark Streaming
+# 🚀 Architecture & Analyse de Flux en Temps Réel  
+## Apache Spark Streaming – Pipeline Big Data Temps Réel
 
+Ce dépôt présente la **documentation technique complète** d’un projet de traitement de données massives en temps réel basé sur **Apache Spark Streaming**.
 
-
-Ce dépôt présente la documentation technique et les résultats d'un projet de traitement de données massives en temps réel. Bien que les scripts sources (.py/.scala) aient été perdus lors d'une migration, ce dossier archive l'intégralité de la conception logique, de l'infrastructure et des tableaux de bord obtenus.
-
-
-
----
-
-
-
-\## 📝 Présentation du Projet
-
-L'objectif de ce projet était de mettre en place un pipeline capable d'ingérer des flux de données continus, de les transformer à la volée et de fournir des indicateurs de performance (KPI) instantanés. Ce type d'architecture est directement applicable à des projets comme \*\*SangConnect\*\* pour le suivi en temps réel des stocks de sang et des besoins urgents dans les hôpitaux du Sénégal.
-
-
+> ⚠️ Les scripts sources (`.py` / `.scala`) ont été perdus lors d’une migration.  
+> ✅ Ce dépôt conserve néanmoins **l’intégralité de la conception logique**, de **l’architecture du système**, du **pipeline de traitement**, ainsi que les **résultats analytiques** et les **visualisations finales** obtenues.
 
 ---
 
+## 🧭 Contexte & Objectifs du Projet
 
+L’objectif principal de ce projet est la mise en place d’un **pipeline Big Data temps réel** capable de :
 
-\## 🏗️ Architecture Technique du Système
+- ingérer des flux continus de données,
+- traiter et transformer les données à la volée,
+- calculer des **KPI instantanés**,
+- afficher les résultats via une **interface web dynamique**.
 
-Le système repose sur une architecture découplée permettant une haute disponibilité et une tolérance aux pannes. 
-
-
-
-\### 1. Schéma Global de l'Infrastructure
-
-L'architecture suit le modèle Ingestion -> Traitement -> Stockage/Visualisation.
-
-!\[Architecture du système](Images/Architecture\_du\_systeme.jpg)
-
-
-
-\### 2. Focus sur le moteur Spark Streaming
-
-Le moteur Spark Streaming a été configuré pour traiter des micro-batchs, permettant une latence minimale entre l'arrivée d'une donnée et son analyse.
-
-!\[Détails Spark Streaming](Images/Architecture\_spark\_streaming.png)
-
-!\[Flux de données Spark](Images/Architecture\_spark\_streaming2.png)
-
-
+### 🎯 Cas d’usage réel
+Cette architecture est directement applicable à des projets concrets tels que **SangConnect**, notamment pour :
+- le suivi en temps réel des stocks de sang,
+- l’identification rapide des pénuries critiques,
+- l’aide à la prise de décision dans les hôpitaux du Sénégal.
 
 ---
 
+## 🏗️ Architecture Technique du Système
 
+Le système repose sur une **architecture distribuée, découplée et tolérante aux pannes**, organisée selon le schéma suivant :
 
-\## ⚙️ Pipeline de Traitement (ETL Stream)
+> **Ingestion → Traitement → Visualisation**
 
-Le traitement des données a été segmenté en plusieurs étapes logiques critiques pour garantir la qualité de la donnée sortante.
+### 🔹 Vue Globale de l’Infrastructure
 
+![Architecture du système](Images/Architecture_du_systeme.jpg)
 
-
-\### Étape 1 : Ingestion et Initialisation
-
-Mise en place des `DStreams` ou `Structured Streaming` pour écouter les sources (Kafka/Sockets).
-
-!\[Phase d'initialisation](Images/traitement1.png)
-
-
-
-\### Étape 2 : Transformation et Agrégation
-
-C'est ici qu'intervient la logique métier : 
-
-\* Nettoyage des données corrompues.
-
-\* Fenêtrage temporel (Windowing) pour calculer des moyennes mobiles.
-
-\* Jointures entre le flux et des données de référence.
-
-!\[Logique de traitement](Images/traitement2.png)
-
-
-
-\### Étape 3 : Sink et Sortie de Données
-
-Préparation des structures de données finales pour être consommées par la couche de visualisation.
-
-!\[Finalisation du traitement](Images/traitement3.png)
-
-
+**Principes clés :**
+- séparation claire des responsabilités,
+- scalabilité horizontale,
+- tolérance aux pannes,
+- faible latence de bout en bout.
 
 ---
 
+## ⚡ Moteur de Traitement : Apache Spark Streaming
 
+Apache Spark Streaming est utilisé comme **moteur central de calcul**, configuré en **micro-batchs**, afin de garantir :
 
-\## 📊 Résultats et Visualisation (Insights)
+- un traitement quasi temps réel,
+- une forte capacité de calcul distribué,
+- une bonne résilience aux défaillances.
 
-La finalité du pipeline est la production de rapports dynamiques. Ces visuels permettent de surveiller les tendances, d'identifier les anomalies et de prendre des décisions basées sur des faits en temps réel.
-
-
-
-!\[Tableau de bord final](Images/visualisation.png)
-
-
-
----
-
-
-
-\## 🛠️ Stack Technologique
-
-\* \*\*Moteur de calcul :\*\* Apache Spark Streaming (Core engine)
-
-\* \*\*Ingestion :\*\* Kafka (Pipeline de messages)
-
-\* \*\*Visualisation :\*\* Power BI / Dashboards interactifs
-
-\* \*\*Analyse Avancée :\*\* Implémentation de calculs de croissance (YoY) et de répartition (Contribution Share).
-
-
+![Architecture Spark Streaming](Images/Architecture_spark_streaming.png)  
+![Flux de données Spark](Images/Architecture_spark_streaming2.png)
 
 ---
 
+## 🔄 Pipeline de Traitement (ETL Streaming)
 
-
-\## 🎓 Compétences Validées
-
-\* Configuration de clusters Spark pour le streaming.
-
-\* Gestion de la tolérance aux pannes (Checkpoints).
-
-\* Optimisation des performances de calcul distribué.
-
-\* Conception de tableaux de bord décisionnels en temps réel.
-
-
+Le pipeline ETL est structuré en **trois grandes étapes logiques**, assurant la qualité et la cohérence des données en sortie.
 
 ---
 
-\*Ce projet témoigne de ma capacité à concevoir des architectures Big Data complexes et à extraire de la valeur à partir de données en mouvement.\*
+### 🟢 Étape 1 : Ingestion & Initialisation
+
+- Connexion aux sources de streaming :
+  - Apache Kafka
+  - Sockets réseau
+- Création des flux via :
+  - `DStreams`
+  - ou `Structured Streaming`
+
+Objectif :
+- capter les événements en continu,
+- structurer les données dès leur arrivée.
+
+![Phase d’ingestion](Images/traitement1.png)
+
+---
+
+### 🟡 Étape 2 : Transformation & Agrégation
+
+Cette étape constitue le **cœur métier du pipeline**.
+
+Traitements appliqués :
+- nettoyage et filtrage des données invalides,
+- gestion des valeurs manquantes,
+- fenêtrage temporel (*windowing*),
+- calcul de moyennes mobiles et d’agrégats temps réel,
+- jointures avec des données de référence.
+
+![Logique de transformation](Images/traitement2.png)
+
+---
+
+### 🔵 Étape 3 : Sortie & Préparation pour la Visualisation
+
+- structuration des résultats analytiques,
+- préparation des datasets pour l’affichage web,
+- exposition des données vers la couche de visualisation.
+
+![Finalisation du pipeline](Images/traitement3.png)
+
+---
+
+## 📊 Visualisation & Résultats
+
+Les résultats sont affichés via une **interface web** s’appuyant sur **Matplotlib**, permettant :
+
+- la génération de graphiques dynamiques,
+- le suivi en temps réel des indicateurs clés,
+- l’analyse visuelle des tendances et anomalies.
+
+📌 Les graphiques sont générés côté backend et exposés dans l’interface web.
+
+![Tableau de bord final](Images/visualisation.png)
+
+---
+
+## 🛠️ Stack Technologique
+
+- **Moteur de calcul** : Apache Spark Streaming  
+- **Ingestion des flux** : Apache Kafka  
+- **Traitement distribué** : Spark Core  
+- **Visualisation** : Matplotlib  
+- **Interface web** : Application web légère (backend Python)
+
+---
+
+## 🎓 Compétences & Savoir-faire Validés
+
+- conception d’architectures Big Data temps réel,
+- mise en place de pipelines de streaming distribués,
+- configuration et optimisation de Spark Streaming,
+- gestion de la tolérance aux pannes (checkpoints),
+- calcul de KPI temps réel,
+- visualisation de données via Matplotlib,
+- exposition de résultats analytiques via interface web.
+
+---
+
+## ✨ Conclusion
+
+> Ce projet illustre ma capacité à **concevoir des pipelines Big Data temps réel**, à **traiter des flux continus de données** et à **transformer ces données en indicateurs exploitables**, avec une visualisation claire et efficace orientée décision.
+
+---
+
+📌 *Ce dépôt met l’accent sur l’architecture, la logique métier et les résultats, indépendamment de la disponibilité du code source.*
 
